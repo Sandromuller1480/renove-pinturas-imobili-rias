@@ -10,8 +10,6 @@ const nextIndex = (current: number, direction: number) =>
 export function HeroSlider() {
   const [layers, setLayers] = useState<[number, number]>([0, 1]);
   const [activeLayer, setActiveLayer] = useState<0 | 1>(0);
-  const [paused, setPaused] = useState(false);
-  const [blocked, setBlocked] = useState(false);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const sectionRef = useRef<HTMLElement>(null);
   const index = layers[activeLayer];
@@ -23,9 +21,9 @@ export function HeroSlider() {
     const activeVideo = videoRefs.current[activeLayer];
     const inactiveVideo = videoRefs.current[activeLayer === 0 ? 1 : 0];
     inactiveVideo?.pause();
-    if (!activeVideo || staticMode || paused) return;
-    activeVideo.play().then(() => setBlocked(false)).catch(() => setBlocked(true));
-  }, [activeLayer, index, paused, staticMode]);
+    if (!activeVideo || staticMode) return;
+    activeVideo.play().catch(() => undefined);
+  }, [activeLayer, index, staticMode]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -35,13 +33,13 @@ export function HeroSlider() {
       if (!activeVideo) return;
       if (!entry.isIntersecting) {
         videoRefs.current.forEach((video) => video?.pause());
-      } else if (!paused && !staticMode) {
-        activeVideo.play().catch(() => setBlocked(true));
+      } else if (!staticMode) {
+        activeVideo.play().catch(() => undefined);
       }
     }, { threshold: 0.25 });
     observer.observe(section);
     return () => observer.disconnect();
-  }, [activeLayer, paused, staticMode]);
+  }, [activeLayer, staticMode]);
 
   const move = (direction: number) => {
     const incomingLayer: 0 | 1 = activeLayer === 0 ? 1 : 0;
@@ -52,15 +50,6 @@ export function HeroSlider() {
       return updated;
     });
     setActiveLayer(incomingLayer);
-  };
-
-  const toggle = () => {
-    setPaused((value) => !value);
-    if (paused) {
-      videoRefs.current[activeLayer]?.play().catch(() => setBlocked(true));
-    } else {
-      videoRefs.current.forEach((video) => video?.pause());
-    }
   };
 
   return (
@@ -80,7 +69,7 @@ export function HeroSlider() {
             preload={isActive ? "auto" : "metadata"}
             aria-hidden={!isActive}
             aria-label={isActive ? `Vídeo de obra ${videoIndex + 1} de ${heroVideos.length}` : undefined}
-            onEnded={() => isActive && !paused && move(1)}
+            onEnded={() => isActive && move(1)}
             onError={() => isActive && move(1)}
           />
         );
@@ -94,12 +83,6 @@ export function HeroSlider() {
           <a href="#portfolio" className="button button-light">Ver nossas obras</a>
           <WhatsAppLink message="Olá, Sandro! Conheci a Renove pelo site e gostaria de pedir um orçamento." origin="hero">Pedir orçamento</WhatsAppLink>
         </div>
-      </div>
-      <div className="hero-controls" aria-label="Controles do vídeo">
-        <button onClick={() => move(-1)} aria-label="Vídeo anterior">‹</button>
-        <button onClick={toggle} aria-label={paused ? "Reproduzir vídeo" : "Pausar vídeo"}>{paused || blocked || staticMode ? "Reproduzir" : "Pausar"}</button>
-        <button onClick={() => move(1)} aria-label="Próximo vídeo">›</button>
-        <span>{String(index + 1).padStart(2, "0")} / {String(heroVideos.length).padStart(2, "0")}</span>
       </div>
     </section>
   );
