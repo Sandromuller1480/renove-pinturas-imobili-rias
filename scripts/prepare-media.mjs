@@ -58,6 +58,7 @@ const textures = [
   ["PEDRAS NATURAIS 02.png", "pedras-naturais-02.webp"],
   ["TEXTURA COM ROLO CABELO DE ANJO.png", "textura-rolo-cabelo-de-anjo.webp"],
   ["TEXTURA PROJETADA.png", "textura-projetada.webp"],
+  ["Parede marmorizada dourada em sala brasileira.png", "parede-marmorizada-dourada.webp"],
 ];
 for (const [source, target] of textures) {
   const input = path.join(textureRoot, source);

@@ -35,6 +35,16 @@ export function InspirationTabs() {
           </article>
         ))}
       </div>
+      {tab === "Texturas" && (
+        <figure className="texture-showcase">
+          <Image
+            src="/media/inspiracoes/parede-marmorizada-dourada.webp"
+            alt="Sala brasileira com parede marmorizada em tons de dourado, preto e cinza"
+            fill
+            sizes="(max-width: 1200px) 100vw, 1200px"
+          />
+        </figure>
+      )}
       <p className="color-note">A tela e a iluminação alteram a percepção das cores. Recomendamos sempre um teste físico no ambiente.</p>
     </>
   );
