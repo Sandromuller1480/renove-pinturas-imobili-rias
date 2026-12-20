@@ -13,7 +13,7 @@ if (!sourceRoot) {
 const root = path.resolve(sourceRoot);
 const out = path.resolve("public/media");
 const siteMedia = path.join(root, "imagens para o site");
-const folders = ["marca", "hero", "portfolio", "sobre", "contato", "inspiracoes"];
+const folders = ["marca", "hero", "portfolio", "sobre", "contato", "inspiracoes", "drywall"];
 
 async function ensureSource(file) {
   const info = await stat(file);
@@ -64,6 +64,19 @@ for (const [source, target] of textures) {
   const input = path.join(textureRoot, source);
   await ensureSource(input);
   await sharp(input).rotate().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(out, "inspiracoes", target));
+}
+
+const drywallRoot = path.join(siteMedia, "DRYWALL");
+const drywallImages = [
+  ["DIVISÕES INTERNAS EM DRYWALL.png", "divisoes-internas-em-drywall.webp"],
+  ["INTERIOR DA CASA DIVIDIDO EM DRYWALL.png", "interior-da-casa-dividido-em-drywall.webp"],
+  ["MÓVEIS E NICHOS EM DRYWALL.png", "moveis-e-nichos-em-drywall.webp"],
+  ["SANCAS E FORROS.png", "sancas-e-forros.webp"],
+];
+for (const [source, target] of drywallImages) {
+  const input = path.join(drywallRoot, source);
+  await ensureSource(input);
+  await sharp(input).rotate().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(out, "drywall", target));
 }
 
 const portfolioRoot = path.join(siteMedia, "CASAS PARA PORTFÓLIO");

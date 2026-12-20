@@ -9,7 +9,8 @@ export const inspirations = [
   {tab:"Texturas",title:"Pedras Naturais 02",text:"Mistura granulada escura com pontos minerais que valorizam áreas de destaque.",image:"/media/inspiracoes/pedras-naturais-02.webp"},
   {tab:"Texturas",title:"Textura com Rolo Cabelo de Anjo",text:"Relevo orgânico criado com rolo, formando movimentos leves e irregulares na parede.",image:"/media/inspiracoes/textura-rolo-cabelo-de-anjo.webp"},
   {tab:"Texturas",title:"Textura Projetada",text:"Textura de granulação uniforme para criar acabamento resistente e visualmente consistente.",image:"/media/inspiracoes/textura-projetada.webp"},
-  {tab:"Drywall",title:"Sancas e forros",text:"Cortineiro embutido e sanca com luz indireta valorizam o perímetro da sala.",colors:["#f0eee8","#d9c7a9","#5e5b57"]},
-  {tab:"Drywall",title:"Divisórias internas",text:"Uma parede de drywall separa o escritório da sala sem esquecer a passagem de luz.",colors:["#e9e4da","#9eaaad","#3f4749"]},
-  {tab:"Drywall",title:"Nichos e móveis",text:"Estante, painel de TV e nichos iluminados podem ser compostos sob medida, com cargas e reforços avaliados antes da execução.",colors:["#e5d8c5","#a97852","#39413d"]},
+  {tab:"Drywall",title:"Divisões Internas em Drywall",text:"Paredes leves e versáteis para organizar os ambientes com precisão, rapidez e acabamento uniforme.",image:"/media/drywall/divisoes-internas-em-drywall.webp"},
+  {tab:"Drywall",title:"Interior da Casa Dividido em Drywall",text:"Uma solução construtiva que cria novos cômodos e circulações sem sobrecarregar a estrutura da casa.",image:"/media/drywall/interior-da-casa-dividido-em-drywall.webp"},
+  {tab:"Drywall",title:"Móveis e Nichos em Drywall",text:"Painéis, estantes e nichos planejados para integrar armazenamento, iluminação e desenho arquitetônico.",image:"/media/drywall/moveis-e-nichos-em-drywall.webp"},
+  {tab:"Drywall",title:"Sancas e Forros",text:"Forros e sancas com iluminação indireta valorizam o teto e deixam o ambiente mais acolhedor.",image:"/media/drywall/sancas-e-forros.webp"},
 ] as const;
