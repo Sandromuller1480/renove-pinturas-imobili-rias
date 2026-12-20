@@ -36,7 +36,7 @@ await Promise.all(folders.map((folder) => mkdir(path.join(out, folder), { recurs
 const assets = [
   [path.join(root, "marca", "RENOVE PINTURA IMOBILIÁRIA SEM FUNDO.png"), "marca/logo-renove.png", 900],
   [path.join(root, "marca", "ICONE RENOVE PINTURA IMOBILIÁRIA SEM FUNDO.png"), "marca/simbolo-renove.png", 512],
-  [path.join(siteMedia, "icone-do-design-whatsapp.png"), "contato/whatsapp.png", 256],
+  [path.join(siteMedia, "ícone whatsapp.png"), "contato/whatsapp.png", 256],
 ];
 
 for (const [input, relative, width] of assets) {
