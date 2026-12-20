@@ -13,7 +13,7 @@ if (!sourceRoot) {
 const root = path.resolve(sourceRoot);
 const out = path.resolve("public/media");
 const siteMedia = path.join(root, "imagens para o site");
-const folders = ["marca", "hero", "portfolio", "sobre", "contato"];
+const folders = ["marca", "hero", "portfolio", "sobre", "contato", "inspiracoes"];
 
 async function ensureSource(file) {
   const info = await stat(file);
@@ -49,6 +49,21 @@ await sharp(path.join(root, "marca", "ICONE RENOVE PINTURA IMOBILIÁRIA SEM FUND
 const portrait = path.join(siteMedia, "Sandro Müller em obra.png");
 await ensureSource(portrait);
 await sharp(portrait).rotate().resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(out, "sobre/sandro-muller.webp"));
+
+const textureRoot = path.join(siteMedia, "TEXTURAS");
+const textures = [
+  ["CIMENTO QUEIMADO.jpeg", "cimento-queimado.webp"],
+  ["MARMORE.png", "marmore.webp"],
+  ["PEDRAS NATURAIS 01.png", "pedras-naturais-01.webp"],
+  ["PEDRAS NATURAIS 02.png", "pedras-naturais-02.webp"],
+  ["TEXTURA COM ROLO CABELO DE ANJO.png", "textura-rolo-cabelo-de-anjo.webp"],
+  ["TEXTURA PROJETADA.png", "textura-projetada.webp"],
+];
+for (const [source, target] of textures) {
+  const input = path.join(textureRoot, source);
+  await ensureSource(input);
+  await sharp(input).rotate().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(out, "inspiracoes", target));
+}
 
 const portfolioRoot = path.join(siteMedia, "CASAS PARA PORTFÓLIO");
 const houses = (await readdir(portfolioRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory()).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
